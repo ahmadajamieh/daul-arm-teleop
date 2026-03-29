@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<robot name="dual_arm">
+  <group name="left_arm">
+    <chain base_link="world" tip_link="left_tool0"/>
+  </group>
+  <group name="right_arm">
+    <chain base_link="world" tip_link="right_tool0"/>
+  </group>
+  <group_state name="home" group="left_arm">
+    <joint name="left_shoulder_pan_joint" value="0"/>
+    <joint name="left_shoulder_lift_joint" value="-1.57"/>
+    <joint name="left_elbow_joint" value="0"/>
+    <joint name="left_wrist_1_joint" value="-1.57"/>
+    <joint name="left_wrist_2_joint" value="0"/>
+    <joint name="left_wrist_3_joint" value="0"/>
+  </group_state>
+  <group_state name="home" group="right_arm">
+    <joint name="right_shoulder_pan_joint" value="0"/>
+    <joint name="right_shoulder_lift_joint" value="-1.57"/>
+    <joint name="right_elbow_joint" value="0"/>
+    <joint name="right_wrist_1_joint" value="-1.57"/>
+    <joint name="right_wrist_2_joint" value="0"/>
+    <joint name="right_wrist_3_joint" value="0"/>
+  </group_state>
+
+  <!-- LEFT ARM adjacent links -->
+  <disable_collisions link1="left_base_link_inertia" link2="left_shoulder_link" reason="Adjacent"/>
+  <disable_collisions link1="left_shoulder_link" link2="left_upper_arm_link" reason="Adjacent"/>
+  <disable_collisions link1="left_upper_arm_link" link2="left_forearm_link" reason="Adjacent"/>
+  <disable_collisions link1="left_forearm_link" link2="left_wrist_1_link" reason="Adjacent"/>
+  <disable_collisions link1="left_wrist_1_link" link2="left_wrist_2_link" reason="Adjacent"/>
+  <disable_collisions link1="left_wrist_2_link" link2="left_wrist_3_link" reason="Adjacent"/>
+  <disable_collisions link1="left_wrist_3_link" link2="left_flange" reason="Adjacent"/>
+  <disable_collisions link1="left_flange" link2="left_tool0" reason="Adjacent"/>
+  <disable_collisions link1="left_tool0" link2="left_ur_to_robotiq_link" reason="Adjacent"/>
+  <disable_collisions link1="left_ur_to_robotiq_link" link2="left_gripper_mount_link" reason="Adjacent"/>
+  <disable_collisions link1="left_gripper_mount_link" link2="left_robotiq_85_base_link" reason="Adjacent"/>
+
+  <!-- LEFT ARM non-adjacent but close -->
+  <disable_collisions link1="left_wrist_2_link" link2="left_flange" reason="Never"/>
+  <disable_collisions link1="left_wrist_3_link" link2="left_tool0" reason="Never"/>
+  <disable_collisions link1="left_wrist_1_link" link2="left_wrist_3_link" reason="Never"/>
+  <disable_collisions link1="left_shoulder_link" link2="left_forearm_link" reason="Never"/>
+  <disable_collisions link1="left_upper_arm_link" link2="left_wrist_1_link" reason="Never"/>
+
+  <!-- LEFT GRIPPER internal -->
+  <disable_collisions link1="left_robotiq_85_base_link" link2="left_robotiq_85_left_knuckle_link" reason="Adjacent"/>
+  <disable_collisions link1="left_robotiq_85_base_link" link2="left_robotiq_85_right_knuckle_link" reason="Adjacent"/>
+  <disable_collisions link1="left_robotiq_85_base_link" link2="left_robotiq_85_left_inner_knuckle_link" reason="Adjacent"/>
+  <disable_collisions link1="left_robotiq_85_base_link" link2="left_robotiq_85_right_inner_knuckle_link" reason="Adjacent"/>
+  <disable_collisions link1="left_robotiq_85_left_knuckle_link" link2="left_robotiq_85_left_finger_link" reason="Adjacent"/>
+  <disable_collisions link1="left_robotiq_85_right_knuckle_link" link2="left_robotiq_85_right_finger_link" reason="Adjacent"/>
+  <disable_collisions link1="left_robotiq_85_left_finger_link" link2="left_robotiq_85_left_finger_tip_link" reason="Adjacent"/>
+  <disable_collisions link1="left_robotiq_85_right_finger_link" link2="left_robotiq_85_right_finger_tip_link" reason="Adjacent"/>
+  <disable_collisions link1="left_robotiq_85_left_inner_knuckle_link" link2="left_robotiq_85_left_finger_tip_link" reason="Adjacent"/>
+  <disable_collisions link1="left_robotiq_85_right_inner_knuckle_link" link2="left_robotiq_85_right_finger_tip_link" reason="Adjacent"/>
+  <disable_collisions link1="left_robotiq_85_base_link" link2="left_gripper_mount_link" reason="Never"/>
+  <disable_collisions link1="left_robotiq_85_base_link" link2="left_wrist_3_link" reason="Never"/>
+  <disable_collisions link1="left_robotiq_85_left_knuckle_link" link2="left_robotiq_85_right_knuckle_link" reason="Never"/>
+  <disable_collisions link1="left_robotiq_85_left_finger_link" link2="left_robotiq_85_right_finger_link" reason="Never"/>
+  <disable_collisions link1="left_robotiq_85_left_finger_tip_link" link2="left_robotiq_85_right_finger_tip_link" reason="Never"/>
+  <disable_collisions link1="left_robotiq_85_left_inner_knuckle_link" link2="left_robotiq_85_right_inner_knuckle_link" reason="Never"/>
+
+  <!-- RIGHT ARM adjacent links -->
+  <disable_collisions link1="right_base_link_inertia" link2="right_shoulder_link" reason="Adjacent"/>
+  <disable_collisions link1="right_shoulder_link" link2="right_upper_arm_link" reason="Adjacent"/>
+  <disable_collisions link1="right_upper_arm_link" link2="right_forearm_link" reason="Adjacent"/>
+  <disable_collisions link1="right_forearm_link" link2="right_wrist_1_link" reason="Adjacent"/>
+  <disable_collisions link1="right_wrist_1_link" link2="right_wrist_2_link" reason="Adjacent"/>
+  <disable_collisions link1="right_wrist_2_link" link2="right_wrist_3_link" reason="Adjacent"/>
+  <disable_collisions link1="right_wrist_3_link" link2="right_flange" reason="Adjacent"/>
+  <disable_collisions link1="right_flange" link2="right_tool0" reason="Adjacent"/>
+  <disable_collisions link1="right_tool0" link2="right_ur_to_robotiq_link" reason="Adjacent"/>
+  <disable_collisions link1="right_ur_to_robotiq_link" link2="right_gripper_mount_link" reason="Adjacent"/>
+  <disable_collisions link1="right_gripper_mount_link" link2="right_robotiq_85_base_link" reason="Adjacent"/>
+
+  <!-- RIGHT ARM non-adjacent but close -->
+  <disable_collisions link1="right_wrist_2_link" link2="right_flange" reason="Never"/>
+  <disable_collisions link1="right_wrist_3_link" link2="right_tool0" reason="Never"/>
+  <disable_collisions link1="right_wrist_1_link" link2="right_wrist_3_link" reason="Never"/>
+  <disable_collisions link1="right_shoulder_link" link2="right_forearm_link" reason="Never"/>
+  <disable_collisions link1="right_upper_arm_link" link2="right_wrist_1_link" reason="Never"/>
+
+  <!-- RIGHT GRIPPER internal -->
+  <disable_collisions link1="right_robotiq_85_base_link" link2="right_robotiq_85_left_knuckle_link" reason="Adjacent"/>
+  <disable_collisions link1="right_robotiq_85_base_link" link2="right_robotiq_85_right_knuckle_link" reason="Adjacent"/>
+  <disable_collisions link1="right_robotiq_85_base_link" link2="right_robotiq_85_left_inner_knuckle_link" reason="Adjacent"/>
+  <disable_collisions link1="right_robotiq_85_base_link" link2="right_robotiq_85_right_inner_knuckle_link" reason="Adjacent"/>
+  <disable_collisions link1="right_robotiq_85_left_knuckle_link" link2="right_robotiq_85_left_finger_link" reason="Adjacent"/>
+  <disable_collisions link1="right_robotiq_85_right_knuckle_link" link2="right_robotiq_85_right_finger_link" reason="Adjacent"/>
+  <disable_collisions link1="right_robotiq_85_left_finger_link" link2="right_robotiq_85_left_finger_tip_link" reason="Adjacent"/>
+  <disable_collisions link1="right_robotiq_85_right_finger_link" link2="right_robotiq_85_right_finger_tip_link" reason="Adjacent"/>
+  <disable_collisions link1="right_robotiq_85_left_inner_knuckle_link" link2="right_robotiq_85_left_finger_tip_link" reason="Adjacent"/>
+  <disable_collisions link1="right_robotiq_85_right_inner_knuckle_link" link2="right_robotiq_85_right_finger_tip_link" reason="Adjacent"/>
+  <disable_collisions link1="right_robotiq_85_base_link" link2="right_gripper_mount_link" reason="Never"/>
+  <disable_collisions link1="right_robotiq_85_base_link" link2="right_wrist_3_link" reason="Never"/>
+  <disable_collisions link1="right_robotiq_85_left_knuckle_link" link2="right_robotiq_85_right_knuckle_link" reason="Never"/>
+  <disable_collisions link1="right_robotiq_85_left_finger_link" link2="right_robotiq_85_right_finger_link" reason="Never"/>
+  <disable_collisions link1="right_robotiq_85_left_finger_tip_link" link2="right_robotiq_85_right_finger_tip_link" reason="Never"/>
+  <disable_collisions link1="right_robotiq_85_left_inner_knuckle_link" link2="right_robotiq_85_right_inner_knuckle_link" reason="Never"/>
+
+  <!-- BETWEEN ARMS -->
+  <disable_collisions link1="left_base_link_inertia" link2="right_base_link_inertia" reason="Never"/>
+  <disable_collisions link1="left_base_link_inertia" link2="right_shoulder_link" reason="Never"/>
+  <disable_collisions link1="right_base_link_inertia" link2="left_shoulder_link" reason="Never"/>
+  <disable_collisions link1="left_ur_to_robotiq_link" link2="left_robotiq_85_base_link" reason="Adjacent"/>
+  <disable_collisions link1="left_ur_to_robotiq_link" link2="left_wrist_3_link" reason="Adjacent"/>
+  <disable_collisions link1="right_ur_to_robotiq_link" link2="right_robotiq_85_base_link" reason="Adjacent"/>
+  <disable_collisions link1="right_ur_to_robotiq_link" link2="right_wrist_3_link" reason="Adjacent"/>
+</robot>
