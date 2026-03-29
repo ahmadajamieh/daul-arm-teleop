@@ -63,8 +63,13 @@ dual_arm_teleop/
 EOF
 
 
-Then final commit:
-bash
-cd ~/company_task_ws/src/dual_arm_teleop
-git add .
-git commit -m "Add README and teleop scripts"
+## References
+
+- [Universal Robots ROS2 Description](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description)
+- [Robotiq ROS](https://github.com/ros-industrial/robotiq)
+- [MoveIt2](https://github.com/ros-planning/moveit2)
+- [OMPL](https://github.com/ompl/ompl)
+- [MediaPipe](https://github.com/google/mediapipe)
+- [ROS2 Humble](https://github.com/ros2/ros2)
+- [UR ROS2 Driver](https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver)
+EOF
